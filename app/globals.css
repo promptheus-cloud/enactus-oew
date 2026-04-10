@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+/*
+  Enactus Berlin OEW 2026
+  Design System
+
+  Palette
+  - Nocturne   #0B1026   deep midnight blue, primary dark canvas
+  - Paper      #F2ECDE   warm off white, primary light canvas
+  - Ember      #E5633A   rust amber, single accent
+  - Ink        #141827   near black, body text on paper
+  - Mist       #B8B2A1   muted desaturated tan for subtle borders
+
+  Type
+  - Fraunces  variable serif, display + headlines (opsz 144, wght 100..900, SOFT 0..100)
+  - Instrument Serif for pull quotes and italics
+  - JetBrains Mono for labels, numerals, meta
+*/
+
+@theme inline {
+  --font-display: "Fraunces", "Times New Roman", serif;
+  --font-serif: "Instrument Serif", "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", "Courier New", monospace;
+
+  --color-nocturne: #0b1026;
+  --color-nocturne-soft: #141a36;
+  --color-paper: #f2ecde;
+  --color-paper-warm: #ece4d2;
+  --color-ember: #e5633a;
+  --color-ember-soft: #f08257;
+  --color-ink: #141827;
+  --color-mist: #b8b2a1;
+  --color-mist-soft: #d7d1c0;
+}
+
+:root {
+  --background: var(--color-paper);
+  --foreground: var(--color-ink);
+  --accent: var(--color-ember);
+  --muted: var(--color-mist);
+  color-scheme: light;
+}
+
+.dark {
+  --background: var(--color-nocturne);
+  --foreground: var(--color-paper);
+  --accent: var(--color-ember-soft);
+  --muted: #3a3f5a;
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-display);
+  font-feature-settings: "ss01", "ss02", "cv11";
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+::selection {
+  background: var(--color-ember);
+  color: var(--color-paper);
+}
+
+/*
+  Grain overlay. Fixed on top, very subtle. Adds tactility so the flat
+  colors never feel plasticky.
+*/
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.08;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.dark .grain::before {
+  mix-blend-mode: overlay;
+  opacity: 0.12;
+}
+
+/*
+  Editorial rule. Thin hairline divider with a square dot on the left,
+  echoes the grid marker look from printed programmes.
+*/
+.rule {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.rule::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--color-ember);
+  display: inline-block;
+}
+
+.rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.3;
+}
+
+/*
+  Ember link underline that animates from left to right on hover.
+*/
+.ember-link {
+  position: relative;
+  display: inline-block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.ember-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.15em;
+  width: 100%;
+  height: 2px;
+  background: var(--color-ember);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.ember-link:hover::after {
+  transform: scaleX(1);
+}
+
+/*
+  Marquee band used for the motto ribbon and partner strip.
+*/
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 45s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/*
+  Fraunces variable flex. Headlines use heavy opsz for bold display.
+*/
+.display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-variation-settings: "opsz" 144, "SOFT" 30;
+  font-weight: 400;
+  line-height: 0.88;
+  letter-spacing: -0.035em;
+}
+
+.display-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  letter-spacing: -0.015em;
+}
+
+/*
+  Section anchor offsets so sticky nav does not cover the first line.
+*/
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+/*
+  Subtle paper texture for light card surfaces.
+*/
+.paper-card {
+  background: var(--color-paper-warm);
+  border: 1px solid color-mix(in oklch, var(--color-mist) 40%, transparent);
+}
+
+.dark .paper-card {
+  background: var(--color-nocturne-soft);
+  border: 1px solid color-mix(in oklch, white 8%, transparent);
+}
+
+/*
+  Hand drawn underline SVG accent alignment.
+*/
+.scribble {
+  position: relative;
+  display: inline-block;
+}
+
+.scribble svg {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  bottom: -0.15em;
+  width: 108%;
+  height: 0.5em;
+  stroke: var(--color-ember);
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
